@@ -2,7 +2,7 @@
 
 **Essence au coût réel · Dashcam · Vigilance — libre, gratuit, sans publicité.**
 
-*Essence + Dash cam*, à l'origine — GPL-3.0-or-later, sans compte ni pistage. Version 0.2 —
+*Essence + Dash cam*, à l'origine — GPL-3.0-or-later, sans compte ni pistage. Version 0.3 —
 Android 8.0 et plus (testée à ce jour sur un Samsung Galaxy S22+, Android 16 ; les versions plus anciennes
 d'Android n'ont pas encore été essayées).
 
@@ -12,7 +12,7 @@ consommation de 7 L/100 km et un plein de 50 L : une station à 1,789 €/L à 8
 réellement dépensés, la seconde à 1,809 €/L — moins chère malgré son prix affiché plus élevé. C'est ce
 calcul qu'EDC fait pour vous, sur toutes les stations autour de votre position.
 
-**[⬇ Télécharger la dernière version](https://github.com/Ixxs71/EDC/releases/latest)** — APK, hors Google
+**[⬇ Télécharger la dernière version](https://github.com/XSTN71/EDC/releases/latest)** — APK, hors Google
 Play, licence GPL-3.0-or-later.
 
 ## 📱 Aperçu
@@ -71,7 +71,7 @@ vôtre. Démarrage manuel, ou automatique à la connexion d'Android Auto. Alerte
 
 ## Installation
 
-1. Téléchargez l'APK sur la page [Releases](https://github.com/Ixxs71/EDC/releases/latest).
+1. Téléchargez l'APK sur la page [Releases](https://github.com/XSTN71/EDC/releases/latest).
 2. Ouvrez le fichier téléchargé et autorisez l'installation depuis cette source quand Android le demande
    (l'app n'est pas distribuée via Google Play).
 3. Facultatif : suivez le dépôt avec [Obtainium](https://github.com/ImranR98/Obtainium) pour être prévenu
@@ -113,10 +113,6 @@ JDK 17 ou plus, Android SDK (compileSdk 36).
 ## Licence
 
 GPL-3.0-or-later, voir [LICENSE](LICENSE). Chaque fichier source porte son identifiant SPDX.
-
-## ❤️ Soutenir le projet
-
-EDC est développé bénévolement, sur mon temps libre, et reste gratuit, sans publicité et sans compte. Si vous l'utilisez régulièrement et voulez aider à le faire durer, un pourboire — quelques euros — via [GitHub Sponsors](https://github.com/sponsors/Ixxs71) est bienvenu, jamais obligatoire. Aucun paiement ne passe par l'app.
 
 ## Signaler un problème
 

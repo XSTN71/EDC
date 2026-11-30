@@ -10,5 +10,5 @@ package fr.edcapp.essencecam
  * seulement la page dans le navigateur.
  */
 object Support {
-    const val SPONSOR_URL = "https://github.com/sponsors/Ixxs71"
+    const val SPONSOR_URL = ""
 }
