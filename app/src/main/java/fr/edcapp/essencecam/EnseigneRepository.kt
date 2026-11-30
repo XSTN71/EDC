@@ -19,6 +19,10 @@ object EnseigneRepository {
     // Permalien stable data.gouv.fr : redirige toujours vers la dernière version du fichier,
     // même quand le référentiel est mis à jour (vérifié en direct le 2026-08-30).
     private const val STABLE_URL = "https://www.data.gouv.fr/fr/datasets/r/0207ded0-2d19-47af-b1a6-62915ec1b721"
+    // Copie du même fichier tenue par l'API tabulaire de data.gouv.fr, avec une colonne "__id" en plus.
+    // Secours : le 2026-11-30, le permalien menait à un fichier en 404.
+    private const val MIRROR_URL =
+        "https://tabular-api.data.gouv.fr/api/resources/0207ded0-2d19-47af-b1a6-62915ec1b721/data/csv/"
     private val MAX_AGE_MILLIS = TimeUnit.DAYS.toMillis(30)
 
     private fun cacheFile(context: Context) = File(context.filesDir, "enseignes.csv")
@@ -43,7 +47,8 @@ object EnseigneRepository {
     }
 
     private const val MAX_DOWNLOAD_BYTES = 15L * 1024 * 1024
-    private const val EXPECTED_HEADER = "id_station_officiel"
+    private const val ID_COLUMN = "id_station_officiel"
+    private const val NAME_COLUMN = "nom_normalise"
 
     /**
      * Écrit [input] dans [destination] sans jamais laisser un fichier partiel : fichier temporaire voisin,
@@ -65,7 +70,8 @@ object EnseigneRepository {
                 }
             }
             val header = tmp.bufferedReader(Charsets.UTF_8).use { it.readLine() }?.removePrefix("\uFEFF")
-            if (header == null || !header.startsWith(EXPECTED_HEADER)) throw java.io.IOException("format de fichier inattendu")
+            val columns = header?.let { parseCsvLine(it) }.orEmpty()
+            if (ID_COLUMN !in columns || NAME_COLUMN !in columns) throw java.io.IOException("format de fichier inattendu")
             try {
                 java.nio.file.Files.move(
                     tmp.toPath(), destination.toPath(),
@@ -79,8 +85,23 @@ object EnseigneRepository {
         }
     }
 
-    private fun download(destination: File) {
-        val connection = URL(STABLE_URL).openConnection() as HttpURLConnection
+    private fun download(destination: File) = firstSuccessful(listOf(STABLE_URL, MIRROR_URL)) { downloadFrom(it, destination) }
+
+    /** Essaie les adresses dans l'ordre et s'arrête à la première réussie ; sinon relève la dernière erreur. */
+    internal fun firstSuccessful(urls: List<String>, attempt: (String) -> Unit) {
+        var failure: Exception? = null
+        for (url in urls) {
+            try {
+                return attempt(url)
+            } catch (e: Exception) {
+                failure = e
+            }
+        }
+        failure?.let { throw it }
+    }
+
+    private fun downloadFrom(url: String, destination: File) {
+        val connection = URL(url).openConnection() as HttpURLConnection
         connection.requestMethod = "GET"
         connection.connectTimeout = 15_000
         connection.readTimeout = 15_000
@@ -94,20 +115,24 @@ object EnseigneRepository {
         }
     }
 
-    private fun parse(file: File): Map<String, String> {
+    internal fun parse(file: File): Map<String, String> {
         val map = HashMap<String, String>()
         file.bufferedReader(Charsets.UTF_8).useLines { lines ->
+            var idIndex = -1
+            var nameIndex = -1
             var isHeader = true
             for (line in lines) {
                 if (isHeader) {
                     isHeader = false
+                    val columns = parseCsvLine(line.removePrefix("﻿"))
+                    idIndex = columns.indexOf(ID_COLUMN)
+                    nameIndex = columns.indexOf(NAME_COLUMN)
                     continue
                 }
                 if (line.isBlank()) continue
                 val fields = parseCsvLine(line)
-                if (fields.size < 2) continue
-                val id = fields[0].trim()
-                val nom = fields[1].trim()
+                val id = fields.getOrNull(idIndex)?.trim().orEmpty()
+                val nom = fields.getOrNull(nameIndex)?.trim().orEmpty()
                 if (id.isNotEmpty() && nom.isNotEmpty()) map[id] = nom
             }
         }

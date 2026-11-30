@@ -2,7 +2,7 @@
 
 **Essence au coût réel · Dashcam · Vigilance — libre, gratuit, sans publicité.**
 
-*Essence + Dash cam*, à l'origine — GPL-3.0-or-later, sans compte ni pistage. Version 0.3 —
+*Essence + Dash cam*, à l'origine — GPL-3.0-or-later, sans compte ni pistage. Version 0.4 —
 Android 8.0 et plus (testée à ce jour sur un Samsung Galaxy S22+, Android 16 ; les versions plus anciennes
 d'Android n'ont pas encore été essayées).
 
