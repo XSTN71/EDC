@@ -50,6 +50,20 @@
             android:text="@string/about_body_dashcam" />
 
         <LinearLayout
+            android:id="@+id/aboutAlcoolBlock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView
+                style="@style/SectionTitle"
+                android:text="@string/about_title_alcool" />
+            <TextView
+                style="@style/AboutBody"
+                android:text="@string/about_body_alcool" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/aboutSupportBlock"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

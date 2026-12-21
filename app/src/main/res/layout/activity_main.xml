@@ -51,7 +51,10 @@
         android:background="@color/card_bg"
         app:tabTextColor="@color/text_muted"
         app:tabSelectedTextColor="@color/text_primary"
-        app:tabIndicatorColor="@color/brand_primary_variant">
+        app:tabIndicatorColor="@color/brand_primary_variant"
+        app:tabTextAppearance="@style/TabLabel"
+        app:tabPaddingStart="4dp"
+        app:tabPaddingEnd="4dp">
 
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
@@ -63,12 +66,17 @@
             android:layout_height="wrap_content"
             android:text="@string/tab_dashcam" />
 
-        <!-- Retiré au démarrage si EditionHooks.showsVigilanceTab() vaut false : garder les trois
-             TabItem dans le même layout commun évite une deuxième copie du fichier. -->
+        <!-- Les deux derniers sont retirés au démarrage selon EditionHooks (showsVigilanceTab,
+             showsAlcoolTab) : garder tous les TabItem dans le même layout évite une deuxième copie. -->
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/tab_vigilance" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tab_alcool" />
 
     </com.google.android.material.tabs.TabLayout>
 

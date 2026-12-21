@@ -21,4 +21,5 @@
     <color name="stale_bg">#4A3A1A</color>
     <color name="best_accent">#66BB6A</color>
     <color name="header_text">#FFFFFF</color>
+    <color name="alert_text">#EF9A9A</color>
 </resources>

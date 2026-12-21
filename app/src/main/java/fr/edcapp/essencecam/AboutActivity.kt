@@ -23,6 +23,10 @@ class AboutActivity : AppCompatActivity() {
         setContentView(R.layout.activity_about)
         findViewById<TextView>(R.id.txtAboutVersion).text = getString(R.string.about_version, BuildConfig.VERSION_NAME)
 
+        if (EditionHooks.showsAlcoolTab()) {
+            findViewById<View>(R.id.aboutAlcoolBlock).visibility = View.VISIBLE
+        }
+
         if (Support.SPONSOR_URL.isNotBlank()) {
             findViewById<View>(R.id.aboutSupportBlock).visibility = View.VISIBLE
             findViewById<Button>(R.id.btnSupport).setOnClickListener {

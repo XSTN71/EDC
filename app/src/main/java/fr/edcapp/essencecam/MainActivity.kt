@@ -12,9 +12,10 @@ import com.google.android.material.tabs.TabLayout
 
 /**
  * Écran d'accueil de l'app EDC (Essence + Dash Cam) : bandeau de titre + onglets qui basculent
- * entre les fragments. Essence et Dash cam existent dans les deux éditions ; l'onglet Vigilance
- * (zone de contrôle de vitesse au format légal, voir VigilanceZone.kt) n'existe que dans l'édition
- * publique (EditionHooks.showsVigilanceTab) — retiré du TabLayout au démarrage sinon.
+ * entre les fragments. Essence et Dash cam existent dans les deux éditions ; les onglets Vigilance
+ * (zone de contrôle de vitesse au format légal, voir VigilanceZone.kt) et Alcool (voir
+ * AlcoolEstimation.kt) n'existent que dans l'édition publique (EditionHooks) — retirés du TabLayout au
+ * démarrage sinon.
  *
  * Les fragments sont ajoutés une seule fois puis seulement montrés/cachés (show/hide) au
  * changement d'onglet — jamais recréés (replace()) — pour que les champs en cours de saisie
@@ -28,11 +29,13 @@ class MainActivity : AppCompatActivity() {
         private const val TAG_ESSENCE = "essence"
         private const val TAG_DASHCAM = "dashcam"
         private const val TAG_VIGILANCE = "vigilance"
+        private const val TAG_ALCOOL = "alcool"
     }
 
     private lateinit var essenceFragment: Fragment
     private lateinit var dashcamFragment: Fragment
     private var vigilanceFragment: Fragment? = null
+    private var alcoolFragment: Fragment? = null
     private lateinit var tabFragments: List<Fragment>
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,6 +47,11 @@ class MainActivity : AppCompatActivity() {
 
         val tabLayout = findViewById<TabLayout>(R.id.tabLayout)
         val showsVigilance = EditionHooks.showsVigilanceTab()
+        val showsAlcool = EditionHooks.showsAlcoolTab()
+        // Du dernier vers le premier : retirer un onglet décale les suivants.
+        if (!showsAlcool) {
+            tabLayout.removeTabAt(3)
+        }
         if (!showsVigilance) {
             tabLayout.removeTabAt(2)
         }
@@ -59,6 +67,11 @@ class MainActivity : AppCompatActivity() {
                 vigilanceFragment = vf
                 transaction.add(R.id.fragmentContainer, vf, TAG_VIGILANCE).hide(vf)
             }
+            if (showsAlcool) {
+                val af = AlcoolFragment()
+                alcoolFragment = af
+                transaction.add(R.id.fragmentContainer, af, TAG_ALCOOL).hide(af)
+            }
             transaction.add(R.id.fragmentContainer, essenceFragment, TAG_ESSENCE).commit()
         } else {
             essenceFragment = supportFragmentManager.findFragmentByTag(TAG_ESSENCE)!!
@@ -66,8 +79,11 @@ class MainActivity : AppCompatActivity() {
             if (showsVigilance) {
                 vigilanceFragment = supportFragmentManager.findFragmentByTag(TAG_VIGILANCE)
             }
+            if (showsAlcool) {
+                alcoolFragment = supportFragmentManager.findFragmentByTag(TAG_ALCOOL)
+            }
         }
-        tabFragments = listOfNotNull(essenceFragment, dashcamFragment, vigilanceFragment)
+        tabFragments = listOfNotNull(essenceFragment, dashcamFragment, vigilanceFragment, alcoolFragment)
 
         tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {

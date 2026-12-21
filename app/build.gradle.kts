@@ -18,8 +18,8 @@ android {
         applicationId = "fr.edcapp.essencecam"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.4"
+        versionCode = 5
+        versionName = "0.5"
 
         // Aucun serveur de routage par défaut : distances estimées, sauf serveur OSRM saisi par l'utilisateur.
         buildConfigField("String", "DEFAULT_ROUTING_SERVER", "\"\"")

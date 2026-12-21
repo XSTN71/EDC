@@ -24,6 +24,9 @@ object Prefs {
     private const val KEY_ROUTING_SERVER = "routing_server"
     private const val KEY_VIGILANCE_AUTO_AA = "vigilance_auto_aa"
     private const val KEY_VIGILANCE_SOUND = "vigilance_sound_enabled"
+    private const val KEY_ALCOOL_SEX = "alcool_sex"
+    private const val KEY_ALCOOL_WEIGHT = "alcool_weight_kg"
+    private const val KEY_ALCOOL_PROBATION = "alcool_probation"
 
     private const val DEFAULT_CONSO = 10.0f
     private const val DEFAULT_QUANTITE = 40.0f
@@ -193,6 +196,39 @@ object Prefs {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
             .edit()
             .putBoolean(KEY_VIGILANCE_SOUND, value)
+            .apply()
+    }
+
+    /** Profil de l'onglet Alcool. null tant que rien n'a été saisi : aucune valeur par défaut. */
+    fun getAlcoolSex(context: Context): AlcoolEstimation.Sex? {
+        val name = context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY_ALCOOL_SEX, null)
+        return AlcoolEstimation.Sex.entries.firstOrNull { it.name == name }
+    }
+
+    fun setAlcoolSex(context: Context, value: AlcoolEstimation.Sex?) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+            .edit()
+            .putString(KEY_ALCOOL_SEX, value?.name)
+            .apply()
+    }
+
+    fun getAlcoolWeightKg(context: Context): Int? =
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getInt(KEY_ALCOOL_WEIGHT, 0).takeIf { it > 0 }
+
+    fun setAlcoolWeightKg(context: Context, value: Int) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+            .edit()
+            .putInt(KEY_ALCOOL_WEIGHT, value)
+            .apply()
+    }
+
+    fun getAlcoolProbation(context: Context): Boolean =
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(KEY_ALCOOL_PROBATION, false)
+
+    fun setAlcoolProbation(context: Context, value: Boolean) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_ALCOOL_PROBATION, value)
             .apply()
     }
 }

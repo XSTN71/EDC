@@ -1,8 +1,8 @@
 # EDC
 
-**Essence au coût réel · Dashcam · Vigilance — libre, gratuit, sans publicité.**
+**Essence au coût réel · Dashcam · Vigilance · Alcool — libre, gratuit, sans publicité.**
 
-*Essence + Dash cam*, à l'origine — GPL-3.0-or-later, sans compte ni pistage. Version 0.4 —
+*Essence + Dash cam*, à l'origine — GPL-3.0-or-later, sans compte ni pistage. Version 0.5 —
 Android 8.0 et plus (testée à ce jour sur un Samsung Galaxy S22+, Android 16 ; les versions plus anciennes
 d'Android n'ont pas encore été essayées).
 
@@ -18,7 +18,7 @@ Play, licence GPL-3.0-or-later.
 ## 📱 Aperçu
 
 <p>
-<img src="docs/screenshots/essence.png" width="200" alt="Recherche de stations, onglet Essence"> <img src="docs/screenshots/stations.png" width="200" alt="Classement par coût réel, meilleur choix et prix périmé"> <img src="docs/screenshots/dashcam.png" width="200" alt="Onglet Dash cam"> <img src="docs/screenshots/videos.png" width="200" alt="Liste des vidéos, menu d'un clip"> <img src="docs/screenshots/vigilance.png" width="200" alt="Onglet Vigilance, zone de contrôle de vitesse"> <img src="docs/screenshots/privacy.png" width="200" alt="Écran À propos, vie privée">
+<img src="docs/screenshots/essence.png" width="200" alt="Recherche de stations, onglet Essence"> <img src="docs/screenshots/stations.png" width="200" alt="Classement par coût réel, meilleur choix et prix périmé"> <img src="docs/screenshots/dashcam.png" width="200" alt="Onglet Dash cam"> <img src="docs/screenshots/videos.png" width="200" alt="Liste des vidéos, menu d'un clip"> <img src="docs/screenshots/vigilance.png" width="200" alt="Onglet Vigilance, zone de contrôle de vitesse"> <img src="docs/screenshots/alcool.png" width="200" alt="Onglet Alcool, fourchette et message « Ne conduisez pas »"> <img src="docs/screenshots/privacy.png" width="200" alt="Écran À propos, vie privée">
 </p>
 
 ## ⛽ Essence — le coût réel du plein
@@ -48,6 +48,17 @@ d'un point de contrôle de vitesse connu — jamais sa position précise, confor
 depuis votre position : l'app ne sait pas sur quelle route se trouve le contrôle signalé, ni si c'est la
 vôtre. Démarrage manuel, ou automatique à la connexion d'Android Auto. Alerte sonore, désactivable.
 
+## 🍺 Alcool — une fourchette, jamais un feu vert
+
+Estime votre alcoolémie avec la formule de Widmark, à partir de votre sexe, de votre poids, de ce que vous
+avez bu et du temps écoulé depuis le dernier verre. Le résultat est une **fourchette**, volontairement large :
+l'erreur publiée de ce calcul atteint environ 22 % même avec un poids pesé, et 37 % avec un poids estimé
+([Maskell et Cooper, 2020](https://pubmed.ncbi.nlm.nih.gov/32421216/)). Quand le haut de la fourchette
+atteint la limite légale (0,5 g/L, ou 0,2 g/L en permis probatoire), l'app affiche « Ne conduisez pas ».
+Sinon, elle ne dit **jamais** que vous pouvez conduire : elle renvoie vers l'éthylotest. Ce n'est pas un
+appareil de mesure. L'élimination (0,10 à 0,15 g/L par heure) et les limites viennent de la
+[Sécurité routière](https://www.securite-routiere.gouv.fr/reglementation-liee-aux-risques/reglementation-de-lalcool-au-volant).
+
 ## 🔒 Vie privée
 
 **Pas de compte, pas de publicité, pas de statistiques, pas de rapport de plantage envoyé.** Le détail :
@@ -66,6 +77,8 @@ vôtre. Démarrage manuel, ou automatique à la connexion d'Android Auto. Alerte
   résultat ne vous est montré.
 - Votre position est obtenue par le service de localisation d'Android : aucune bibliothèque Google n'est
   embarquée. Selon votre téléphone et vos réglages, ce service peut s'appuyer sur des services Google.
+- Onglet Alcool : votre sexe, votre poids et la case « permis probatoire » restent sur le téléphone, rien
+  n'est envoyé. Les verres saisis ne sont pas enregistrés.
 - Un journal local (`events.log` : démarrages et arrêts de la dashcam, fournisseur de localisation utilisé)
   reste dans le stockage privé de l'app et n'est jamais envoyé. Il ne contient aucune position.
 
@@ -81,7 +94,7 @@ vôtre. Démarrage manuel, ou automatique à la connexion d'Android Auto. Alerte
 
 | Permission | Pourquoi |
 |---|---|
-| Localisation (approximative) | Trouver les stations autour de vous. La position précise n'est pas demandée. |
+| Localisation (approximative) | Trouver les stations autour de vous et, si vous activez la Vigilance, repérer les zones de contrôle. La position précise n'est pas demandée. |
 | Caméra | Dash cam. Aucun micro n'est demandé. |
 | Notifications | Statut de l'enregistrement, et notification « Dashcam désarmée » après un redémarrage ou une mise à jour. Demandée au démarrage de la dashcam ; sans elle, ces notifications ne s'affichent pas. |
 | Réception du démarrage | Prévenir que la dashcam doit être relancée après un redémarrage ou une mise à jour. |
@@ -97,6 +110,7 @@ vôtre. Démarrage manuel, ou automatique à la connexion d'Android Auto. Alerte
   `data.gouv.fr` sous licence LOV2.
 - Géocodage inverse (onglet Vigilance, zone resserrée en agglomération) :
   [Géoplateforme IGN](https://data.geopf.fr/), licence etalab-2.0.
+- Élimination de l'alcool et limites légales (onglet Alcool) : [Sécurité routière](https://www.securite-routiere.gouv.fr/reglementation-liee-aux-risques/reglementation-de-lalcool-au-volant).
 - Distances par la route, si vous utilisez un serveur [OSRM](https://project-osrm.org/) : données © les
   contributeurs d'OpenStreetMap (ODbL).
 - Bibliothèques : AndroidX, Material Components, CameraX, kotlinx.coroutines (Apache-2.0).
