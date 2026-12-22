@@ -2,7 +2,7 @@
 
 **Essence au coût réel · Dashcam · Vigilance · Alcool — libre, gratuit, sans publicité.**
 
-*Essence + Dash cam*, à l'origine — GPL-3.0-or-later, sans compte ni pistage. Version 0.5 —
+*Essence + Dash cam*, à l'origine — GPL-3.0-or-later, sans compte ni pistage. Version 0.6 —
 Android 8.0 et plus (testée à ce jour sur un Samsung Galaxy S22+, Android 16 ; les versions plus anciennes
 d'Android n'ont pas encore été essayées).
 
@@ -127,6 +127,10 @@ JDK 17 ou plus, Android SDK (compileSdk 36).
 ## Licence
 
 GPL-3.0-or-later, voir [LICENSE](LICENSE). Chaque fichier source porte son identifiant SPDX.
+
+## ❤️ Soutenir le projet
+
+EDC est développé bénévolement, sur mon temps libre, et reste gratuit, sans publicité et sans compte. Si vous l'utilisez régulièrement et voulez aider à le faire durer, un pourboire — quelques euros — via [GitHub Sponsors](https://github.com/sponsors/XSTN71) est bienvenu, jamais obligatoire. Aucun paiement ne passe par l'app.
 
 ## Signaler un problème
 

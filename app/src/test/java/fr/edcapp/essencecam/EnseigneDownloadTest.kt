@@ -81,7 +81,7 @@ class EnseigneDownloadTest {
     @Test
     fun `le BOM est toleré en tete de fichier`() {
         val dest = folder.root.resolve("enseignes.csv")
-        EnseigneRepository.writeAtomically(dest, ByteArrayInputStream(("﻿" + valid).toByteArray()), 1_000)
+        EnseigneRepository.writeAtomically(dest, ByteArrayInputStream(("\uFEFF" + valid).toByteArray()), 1_000)
         assertTrue(dest.exists())
     }
 }

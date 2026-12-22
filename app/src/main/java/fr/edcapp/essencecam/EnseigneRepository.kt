@@ -124,7 +124,7 @@ object EnseigneRepository {
             for (line in lines) {
                 if (isHeader) {
                     isHeader = false
-                    val columns = parseCsvLine(line.removePrefix("﻿"))
+                    val columns = parseCsvLine(line.removePrefix("\uFEFF"))
                     idIndex = columns.indexOf(ID_COLUMN)
                     nameIndex = columns.indexOf(NAME_COLUMN)
                     continue
